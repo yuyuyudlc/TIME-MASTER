@@ -1,0 +1,45 @@
+.floating-widget {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.floating-widget-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--glass-border);
+  cursor: grab;
+}
+
+.floating-widget-inner:active {
+  cursor: grabbing;
+}
+
+/* 瑕嗙洊鍘熺敓 statusbar锛屼娇鍏舵簿婊″鍣?*/
+.floating-widget .statusbar {
+  position: static;
+  width: 100%;
+  height: 100%;
+  border-top: none;
+  background: transparent;
+  padding: 0 var(--space-3);
+}
+
+/* 浣挎暣涓€忔槑瀹瑰櫒鍙婂唴閮ㄦ爮鍙互鍘熺敓鎷栧姩 */
+.floating-widget,
+.floating-widget-inner,
+.floating-widget .statusbar {
+  -webkit-app-region: drag;
+}
+
+/* 淇濊瘉鎸夐挳渚濈劧鍙互鐐瑰嚮锛堜笉鍙備笌鎷栧姩锛?*/
+.floating-widget .statusbar-btn {
+  -webkit-app-region: no-drag;
+}

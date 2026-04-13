@@ -1,0 +1,103 @@
+.statusbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--statusbar-height);
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--glass-border);
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-6);
+  padding-left: calc(var(--sidebar-width) + var(--space-6));
+  gap: var(--space-6);
+  z-index: var(--z-sticky);
+  font-size: var(--font-size-xs);
+}
+
+.statusbar-tracking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.statusbar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--text-muted);
+  transition: background var(--transition-fast);
+}
+
+.statusbar-dot.active {
+  background: var(--color-success);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.statusbar-label {
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.statusbar-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--glass-border);
+  flex-shrink: 0;
+}
+
+.statusbar-focus {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.statusbar-focus-name {
+  color: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.statusbar-timer {
+  color: var(--accent-secondary);
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.5px;
+}
+
+.statusbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.statusbar-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all var(--transition-fast);
+  cursor: pointer;
+}
+
+.statusbar-btn:hover {
+  background: var(--bg-card-hover);
+  color: var(--text-primary);
+}
+
+.statusbar-btn.playing {
+  color: var(--color-success);
+}
+
+.statusbar-btn.playing:hover {
+  background: var(--color-success-light);
+}

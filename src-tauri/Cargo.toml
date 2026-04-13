@@ -1,0 +1,50 @@
+[package]
+name = "time-master"
+version = "0.1.0"
+description = "Time tracking master for desktop processes"
+authors = ["you"]
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "time_master_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# ── Tauri ──────────────────────────────────────────────────
+tauri = { version = "2", features = ["tray-icon", "image-ico", "image-png"] }
+tauri-plugin-opener = "2"
+
+# ── 序列化 ─────────────────────────────────────────────────
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# ── 数据库 ─────────────────────────────────────────────────
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# ── 时间 ───────────────────────────────────────────────────
+chrono = { version = "0.4", features = ["serde"] }
+
+# ── 进程信息 ───────────────────────────────────────────────
+sysinfo = "0.35"
+
+# ── 异步 (追踪引擎定时器) ──────────────────────────────────
+tokio = { version = "1", features = ["time", "sync", "rt", "macros"] }
+
+# ── 日志 ───────────────────────────────────────────────────
+log = "0.4"
+
+# ── Windows API ────────────────────────────────────────────
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_UI_WindowsAndMessaging",
+    "Win32_System_Threading",
+] }

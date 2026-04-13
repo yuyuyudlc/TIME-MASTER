@@ -1,0 +1,51 @@
+.daily-chart {
+  animation: fadeInUp 500ms ease both;
+  animation-delay: 200ms;
+}
+
+.daily-chart-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+
+.daily-chart-title {
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.daily-chart-range {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.daily-chart-range-btn {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border: 1px solid var(--glass-border);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.daily-chart-range-btn:hover {
+  background: var(--bg-card-hover);
+}
+
+.daily-chart-range-btn.active {
+  background: var(--accent-primary-light);
+  color: var(--accent-primary);
+  border-color: var(--accent-primary);
+}
+
+.daily-chart-container {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-5);
+  padding-bottom: var(--space-3);
+}

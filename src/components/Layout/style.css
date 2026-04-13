@@ -1,0 +1,25 @@
+.layout {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.layout-main {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  margin-bottom: var(--statusbar-height);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-6) var(--space-8);
+  background: var(--bg-primary);
+  /* 使用 scroll-behavior 实现平滑滚动 */
+  scroll-behavior: smooth;
+}
+
+/* 滚动区内容最大宽度 */
+.layout-main > * {
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+}

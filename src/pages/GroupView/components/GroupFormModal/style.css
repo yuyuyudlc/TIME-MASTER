@@ -1,0 +1,70 @@
+.group-form-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.group-form-label {
+  width: 70px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.group-form-row .input {
+  flex: 1;
+}
+
+.group-form-colors {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.group-form-color {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.group-form-color:hover {
+  transform: scale(1.15);
+}
+
+.group-form-color.selected {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px currentColor;
+}
+
+.group-form-icons {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.group-form-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-size: var(--font-size-md);
+  background: var(--bg-card);
+  border: 1px solid transparent;
+}
+
+.group-form-icon:hover {
+  background: var(--bg-card-hover);
+}
+
+.group-form-icon.selected {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary-light);
+}

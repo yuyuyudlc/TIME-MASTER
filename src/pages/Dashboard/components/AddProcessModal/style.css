@@ -1,0 +1,145 @@
+.add-process-search {
+  position: relative;
+  margin-bottom: var(--space-4);
+}
+
+.add-process-search-icon {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.add-process-search input {
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  padding-left: var(--space-10);
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.add-process-search input:focus {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 3px var(--accent-primary-light);
+}
+
+.add-process-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-5);
+}
+
+.add-process-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  border-bottom: 1px solid var(--glass-border);
+  font-size: var(--font-size-sm);
+}
+
+.add-process-item:last-child {
+  border-bottom: none;
+}
+
+.add-process-item:hover {
+  background: var(--bg-card-hover);
+}
+
+.add-process-item.selected {
+  background: var(--accent-primary-light);
+}
+
+.add-process-item.tracked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.add-process-item-radio {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--glass-border-strong);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.add-process-item.selected .add-process-item-radio {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
+.add-process-item.selected .add-process-item-radio::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: #fff;
+}
+
+.add-process-item-name {
+  flex: 1;
+  color: var(--text-primary);
+}
+
+.add-process-item-tracked {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+}
+
+.add-process-item-mem {
+  font-size: var(--font-size-xs);
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 选中后的配置区 */
+.add-process-config {
+  border-top: 1px solid var(--glass-border);
+  padding-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  animation: fadeInUp 250ms ease;
+}
+
+.add-process-config-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.add-process-config-label {
+  width: 90px;
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.add-process-config-row .input,
+.add-process-config-row .select {
+  flex: 1;
+}
+
+.add-process-running-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.add-process-running-label {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+}

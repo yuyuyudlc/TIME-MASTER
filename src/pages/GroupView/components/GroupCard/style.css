@@ -1,0 +1,76 @@
+.group-card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+  transition: all var(--transition-fast);
+  animation: fadeInUp 400ms ease both;
+}
+
+.group-card:hover {
+  border-color: var(--glass-border-strong);
+}
+
+.group-card-header {
+  display: flex;
+  align-items: center;
+  padding: var(--space-4) var(--space-5);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.group-card-header:hover {
+  background: var(--bg-card-hover);
+}
+
+.group-card-expand {
+  color: var(--text-muted);
+  margin-right: var(--space-3);
+  transition: transform var(--transition-base);
+  display: flex;
+}
+
+.group-card-expand.expanded {
+  transform: rotate(90deg);
+}
+
+.group-card-icon {
+  font-size: var(--font-size-lg);
+  margin-right: var(--space-3);
+}
+
+.group-card-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.group-card-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  font-size: var(--font-size-xs);
+  color: var(--text-secondary);
+}
+
+.group-card-total {
+  font-weight: var(--font-weight-semibold);
+  font-variant-numeric: tabular-nums;
+}
+
+.group-card-body {
+  padding: 0 var(--space-5) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5) var(--space-4);
+  border-top: 1px solid var(--glass-border);
+}
