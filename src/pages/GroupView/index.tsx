@@ -1,30 +1,32 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Plus } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
 import GroupCard from './components/GroupCard';
 import GroupFormModal from './components/GroupFormModal';
-import ProcessCard from '../../components/ProcessCard';
+import ProcessGroupItem from './components/ProcessGroupItem';
 import type { Group } from '../../types';
 import './style.css';
 
 export default function GroupView() {
-  const { groups, processes, addGroup, updateGroup, deleteGroup } = useAppStore();
+  const { groups, processes, addGroup, updateGroup, deleteGroup, updateProcess } = useAppStore();
   const [showForm, setShowForm] = useState(false);
   const [editingGroup, setEditingGroup] = useState<Group | null>(null);
 
-  // 分组进程
   const groupedProcesses = useMemo(() => {
     const map = new Map<number, typeof processes>();
-    groups.forEach((g) => map.set(g.id, []));
-    processes.forEach((p) => {
-      if (p.groupId !== null && map.has(p.groupId)) {
-        map.get(p.groupId)!.push(p);
+    groups.forEach((group) => map.set(group.id, []));
+    processes.forEach((process) => {
+      if (process.groupId !== null && map.has(process.groupId)) {
+        map.get(process.groupId)!.push(process);
       }
     });
     return map;
   }, [groups, processes]);
 
-  const ungrouped = processes.filter((p) => p.groupId === null);
+  const ungrouped = useMemo(
+    () => processes.filter((process) => process.groupId === null),
+    [processes],
+  );
 
   const handleSave = async (data: { name: string; color: string; icon: string }) => {
     if (editingGroup) {
@@ -46,13 +48,20 @@ export default function GroupView() {
     }
   };
 
+  const handleMoveProcess = async (processName: string, groupId: number | null) => {
+    await updateProcess(processName, { groupId });
+  };
+
   return (
     <div>
       <div className="group-view-header">
         <h1 className="group-view-title">分组管理</h1>
         <button
           className="btn btn-primary"
-          onClick={() => { setEditingGroup(null); setShowForm(true); }}
+          onClick={() => {
+            setEditingGroup(null);
+            setShowForm(true);
+          }}
         >
           <Plus size={16} />
           新建分组
@@ -60,12 +69,15 @@ export default function GroupView() {
       </div>
 
       {groups
+        .slice()
         .sort((a, b) => a.sortOrder - b.sortOrder)
-        .map((group, i) => (
+        .map((group) => (
           <GroupCard
             key={group.id}
             group={group}
+            groups={groups}
             processes={groupedProcesses.get(group.id) ?? []}
+            onMoveProcess={handleMoveProcess}
             onEdit={handleEdit}
             onDelete={handleDelete}
           />
@@ -76,9 +88,17 @@ export default function GroupView() {
           <h3 style={{ fontSize: 'var(--font-size-sm)', color: 'var(--text-muted)', marginBottom: 'var(--space-3)' }}>
             未分组进程 ({ungrouped.length})
           </h3>
-          {ungrouped.map((proc) => (
-            <ProcessCard key={proc.id} process={proc} />
-          ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+            {ungrouped.map((process, i) => (
+              <ProcessGroupItem
+                key={process.id}
+                process={process}
+                groups={groups}
+                onMove={handleMoveProcess}
+                animationDelay={i * 50}
+              />
+            ))}
+          </div>
         </div>
       )}
 

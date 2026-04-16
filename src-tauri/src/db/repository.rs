@@ -5,7 +5,7 @@
 use rusqlite::{params, Connection};
 use chrono::Local;
 
-use crate::models::{ProcessRecord, DailyRecord, Group, AppSettings};
+use crate::models::{AppSettings, AppThemeMode, DailyRecord, Group, ProcessRecord};
 
 pub struct Repository {
     conn: Connection,
@@ -358,6 +358,13 @@ impl Repository {
             auto_start: get_val("auto_start", "false") == "true",
             minimize_to_tray: get_val("minimize_to_tray", "true") == "true",
             start_minimized: get_val("start_minimized", "false") == "true",
+            theme_mode: match get_val("theme_mode", "system").as_str() {
+                "light" => AppThemeMode::Light,
+                "dark" => AppThemeMode::Dark,
+                _ => AppThemeMode::System,
+            },
+            default_window_width: get_val("default_window_width", "800").parse().unwrap_or(800),
+            default_window_height: get_val("default_window_height", "600").parse().unwrap_or(600),
         }
     }
 
@@ -367,6 +374,13 @@ impl Repository {
             ("auto_start", settings.auto_start.to_string()),
             ("minimize_to_tray", settings.minimize_to_tray.to_string()),
             ("start_minimized", settings.start_minimized.to_string()),
+            ("theme_mode", match settings.theme_mode {
+                AppThemeMode::Light => "light".to_string(),
+                AppThemeMode::Dark => "dark".to_string(),
+                AppThemeMode::System => "system".to_string(),
+            }),
+            ("default_window_width", settings.default_window_width.to_string()),
+            ("default_window_height", settings.default_window_height.to_string()),
         ];
 
         for (key, value) in pairs {

@@ -5,6 +5,14 @@
 
 use serde::{Deserialize, Serialize};
 
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub enum AppThemeMode {
+    Light,
+    Dark,
+    System,
+}
+
 /// 进程追踪记录
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
@@ -69,6 +77,12 @@ pub struct AppSettings {
     pub minimize_to_tray: bool,
     /// 启动时最小化
     pub start_minimized: bool,
+    /// 主题模式
+    pub theme_mode: AppThemeMode,
+    /// 默认窗口宽度 (px)
+    pub default_window_width: u32,
+    /// 默认窗口高度 (px)
+    pub default_window_height: u32,
 }
 
 impl Default for AppSettings {
@@ -78,6 +92,9 @@ impl Default for AppSettings {
             auto_start: false,
             minimize_to_tray: true,
             start_minimized: false,
+            theme_mode: AppThemeMode::System,
+            default_window_width: 800,
+            default_window_height: 600,
         }
     }
 }

@@ -3,7 +3,7 @@
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   margin-bottom: var(--space-4);
-  overflow: hidden;
+  overflow: visible;
   transition: all var(--transition-fast);
   animation: fadeInUp 400ms ease both;
 }

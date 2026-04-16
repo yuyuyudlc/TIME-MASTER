@@ -1,28 +1,98 @@
-import { Download, Upload } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import { Download, Save, Upload } from 'lucide-react';
 import ToggleSwitch from '../../components/ToggleSwitch';
 import { useAppStore } from '../../stores/useAppStore';
+import type { AppSettings, AppThemeMode } from '../../types';
 import './style.css';
+
+const THEME_OPTIONS: Array<{ value: AppThemeMode; label: string }> = [
+  { value: 'light', label: '浅色' },
+  { value: 'dark', label: '深色' },
+  { value: 'system', label: '系统' }
+];
 
 export default function Settings() {
   const settings = useAppStore(s => s.settings);
   const updateSettings = useAppStore(s => s.updateSettings);
+  const [draft, setDraft] = useState<AppSettings | null>(null);
+  const [isSaving, setIsSaving] = useState(false);
 
-  if (!settings) {
+  useEffect(() => {
+    if (settings) {
+      setDraft(settings);
+    }
+  }, [settings]);
+
+  const isDirty = useMemo(() => {
+    if (!settings || !draft) {
+      return false;
+    }
+
+    return JSON.stringify(settings) !== JSON.stringify(draft);
+  }, [draft, settings]);
+
+  if (!settings || !draft) {
     return <div>加载中...</div>;
   }
 
-  const handleChange = (key: keyof typeof settings, value: number | boolean) => {
-    updateSettings({
-      ...settings,
-      [key]: value
+  const handleChange = (key: keyof AppSettings, value: AppSettings[keyof AppSettings]) => {
+    setDraft(current => {
+      if (!current) {
+        return current;
+      }
+
+      return {
+        ...current,
+        [key]: value
+      };
     });
+  };
+
+  const handleSave = async () => {
+    setIsSaving(true);
+    try {
+      await updateSettings(draft);
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  const handleReset = () => {
+    setDraft(settings);
   };
 
   return (
     <div className="settings-page">
-      <h1>设置</h1>
+      <div className="settings-header">
+        <div>
+          <h1>设置</h1>
+          <p className="settings-header-desc">修改后点击保存才会生效</p>
+        </div>
+        <div className="settings-header-actions">
+          <button
+            className="btn btn-secondary"
+            onClick={handleReset}
+            disabled={!isDirty || isSaving}
+          >
+            重置
+          </button>
+          <button
+            className="btn btn-primary settings-save-btn"
+            onClick={handleSave}
+            disabled={!isDirty || isSaving}
+          >
+            <Save size={14} />
+            {isSaving ? '保存中...' : '保存设置'}
+          </button>
+        </div>
+      </div>
 
-      {/* 追踪设置 */}
+      {isDirty && (
+        <div className="settings-unsaved-banner">
+          当前有未保存修改
+        </div>
+      )}
+
       <div className="settings-section">
         <h2 className="settings-section-title">追踪设置</h2>
 
@@ -32,13 +102,13 @@ export default function Settings() {
             <div className="settings-row-desc">焦点窗口检测频率</div>
           </div>
           <div className="settings-row-value">
-            <input 
-              className="input" 
-              type="number" 
-              value={settings.tickIntervalMs} 
+            <input
+              className="input"
+              type="number"
+              value={draft.tickIntervalMs}
               onChange={e => handleChange('tickIntervalMs', Number(e.target.value))}
-              min={500} 
-              step={100} 
+              min={500}
+              step={100}
             />
             <span className="settings-row-unit">ms</span>
           </div>
@@ -49,9 +119,9 @@ export default function Settings() {
             <div className="settings-row-label">开机自启</div>
             <div className="settings-row-desc">系统启动时自动运行</div>
           </div>
-          <ToggleSwitch 
-            checked={settings.autoStart} 
-            onChange={(c) => handleChange('autoStart', c)} 
+          <ToggleSwitch
+            checked={draft.autoStart}
+            onChange={c => handleChange('autoStart', c)}
           />
         </div>
 
@@ -60,9 +130,9 @@ export default function Settings() {
             <div className="settings-row-label">最小化到托盘</div>
             <div className="settings-row-desc">关闭窗口时最小化到系统托盘</div>
           </div>
-          <ToggleSwitch 
-            checked={settings.minimizeToTray} 
-            onChange={(c) => handleChange('minimizeToTray', c)} 
+          <ToggleSwitch
+            checked={draft.minimizeToTray}
+            onChange={c => handleChange('minimizeToTray', c)}
           />
         </div>
 
@@ -71,14 +141,60 @@ export default function Settings() {
             <div className="settings-row-label">启动时最小化</div>
             <div className="settings-row-desc">启动后直接最小化到托盘</div>
           </div>
-          <ToggleSwitch 
-            checked={settings.startMinimized} 
-            onChange={(c) => handleChange('startMinimized', c)} 
+          <ToggleSwitch
+            checked={draft.startMinimized}
+            onChange={c => handleChange('startMinimized', c)}
           />
+        </div>
+
+        <div className="settings-row">
+          <div>
+            <div className="settings-row-label">主题模式</div>
+            <div className="settings-row-desc">切换浅色、深色或跟随系统，窗口边框会一起变色</div>
+          </div>
+          <div className="settings-theme-segment" role="tablist" aria-label="主题模式">
+            {THEME_OPTIONS.map(option => (
+              <button
+                key={option.value}
+                type="button"
+                className={`settings-theme-option ${draft.themeMode === option.value ? 'active' : ''}`}
+                onClick={() => handleChange('themeMode', option.value)}
+                aria-pressed={draft.themeMode === option.value}
+              >
+                {option.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="settings-row">
+          <div>
+            <div className="settings-row-label">默认窗口大小</div>
+            <div className="settings-row-desc">主窗口默认宽高，最低 600 × 500</div>
+          </div>
+          <div className="settings-row-value settings-row-size">
+            <input
+              className="input"
+              type="number"
+              value={draft.defaultWindowWidth}
+              onChange={e => handleChange('defaultWindowWidth', Number(e.target.value))}
+              min={600}
+              step={20}
+            />
+            <span className="settings-row-unit">×</span>
+            <input
+              className="input"
+              type="number"
+              value={draft.defaultWindowHeight}
+              onChange={e => handleChange('defaultWindowHeight', Number(e.target.value))}
+              min={500}
+              step={20}
+            />
+            <span className="settings-row-unit">px</span>
+          </div>
         </div>
       </div>
 
-      {/* 数据管理 */}
       <div className="settings-section">
         <h2 className="settings-section-title">数据管理</h2>
         <div className="settings-data-actions">
@@ -93,7 +209,6 @@ export default function Settings() {
         </div>
       </div>
 
-      {/* 关于 */}
       <div className="settings-section">
         <h2 className="settings-section-title">关于</h2>
         <div className="settings-about">

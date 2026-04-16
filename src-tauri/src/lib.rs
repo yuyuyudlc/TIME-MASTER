@@ -7,16 +7,18 @@ mod tracker;
 mod models;
 mod state;
 mod commands;
+mod window_theme;
 
 use std::sync::Arc;
 use tokio::sync::Mutex;
 use rusqlite::Connection;
 
 use db::{schema, repository::Repository};
-use tracker::engine::TrackingEngine;
 use state::AppState;
+use tracker::engine::TrackingEngine;
+use window_theme::apply_window_theme;
 
-use tauri::Manager;
+use tauri::{LogicalSize, Manager, Size};
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
@@ -46,6 +48,17 @@ pub fn run() {
                 repo,
                 engine: engine.clone(),
             });
+
+            if let Some(main_window) = app.get_webview_window("main") {
+                let state = app.state::<AppState>();
+                let repo = state.repo.blocking_lock();
+                let settings = repo.get_settings();
+                let _ = main_window.set_size(Size::Logical(LogicalSize::new(
+                    settings.default_window_width as f64,
+                    settings.default_window_height as f64,
+                )));
+                let _ = apply_window_theme(&main_window, &settings.theme_mode);
+            }
 
             // 5. 自动启动追踪引擎
             tauri::async_runtime::spawn(async move {
@@ -96,6 +109,17 @@ pub fn run() {
             Ok(())
         })
         .on_window_event(|window, event| {
+            if let tauri::WindowEvent::ThemeChanged(_) = event {
+                if window.label() == "main" {
+                    let state = window.app_handle().state::<AppState>();
+                    let repo = state.repo.blocking_lock();
+                    let settings = repo.get_settings();
+                    if let Some(main_window) = window.app_handle().get_webview_window(window.label()) {
+                        let _ = apply_window_theme(&main_window, &settings.theme_mode);
+                    }
+                }
+            }
+
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 // 仅拦截 main 的关闭
                 if window.label() == "main" {

@@ -1,8 +1,40 @@
+.settings-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
 .settings-page h1 {
   font-size: var(--font-size-xl);
   font-weight: var(--font-weight-bold);
   color: var(--text-primary);
-  margin-bottom: var(--space-8);
+  margin-bottom: var(--space-2);
+}
+
+.settings-header-desc {
+  font-size: var(--font-size-sm);
+  color: var(--text-muted);
+}
+
+.settings-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.settings-save-btn {
+  min-width: 110px;
+}
+
+.settings-unsaved-banner {
+  margin-bottom: var(--space-5);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-md);
+  background: rgba(245, 158, 11, 0.12);
+  color: var(--text-secondary);
 }
 
 .settings-section {
@@ -44,9 +76,42 @@
   gap: var(--space-2);
 }
 
+.settings-theme-segment {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: var(--radius-md);
+  background: var(--bg-tertiary);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.settings-theme-option {
+  min-width: 52px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  color: var(--text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+}
+
+.settings-theme-option:hover {
+  color: var(--text-primary);
+}
+
+.settings-theme-option.active {
+  background: var(--accent-primary);
+  color: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
 .settings-row-value .input {
   width: 100px;
   text-align: center;
+}
+
+.settings-row-size .input {
+  width: 84px;
 }
 
 .settings-row-unit {

@@ -1,17 +1,38 @@
-import { useState, useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { ArrowUpDown, Filter } from 'lucide-react';
 import { useAppStore } from '../../../../stores/useAppStore';
 import { getTodayStr } from '../../../../utils/time';
 import ProcessCard from '../../../../components/ProcessCard';
-import type { SortBy } from '../../../../types';
+import Select from '../../../../components/Select';
+import type { SelectOption } from '../../../../components/Select';
+import type { ProcessRecord, SortBy } from '../../../../types';
 import './style.css';
 
-const sortLabels: Record<SortBy, string> = {
-  focusToday: '今日时长',
-  focusTotal: '总时长',
-  name: '名称',
-  runningToday: '运行时长',
-};
+const sortOptions: SelectOption<SortBy>[] = [
+  { value: 'focusToday', label: '今日时长' },
+  { value: 'focusTotal', label: '总时长' },
+  { value: 'name', label: '名称' },
+  { value: 'runningToday', label: '运行时长' },
+];
+
+function getMetricSeconds(
+  process: ProcessRecord,
+  sortBy: SortBy,
+  todayFocusMap: Map<string, number>,
+  todayRunningMap: Map<string, number>,
+) {
+  switch (sortBy) {
+    case 'focusToday':
+      return todayFocusMap.get(process.processName) ?? 0;
+    case 'focusTotal':
+      return process.focusSeconds;
+    case 'runningToday':
+      return todayRunningMap.get(process.processName) ?? 0;
+    case 'name':
+    default:
+      return todayFocusMap.get(process.processName) ?? 0;
+  }
+}
 
 export default function ProcessList() {
   const processes = useAppStore((s) => s.processes);
@@ -19,11 +40,10 @@ export default function ProcessList() {
   const dailyRecords = useAppStore((s) => s.dailyRecords);
 
   const [sortBy, setSortBy] = useState<SortBy>('focusToday');
-  const [filterGroupId, setFilterGroupId] = useState<number | null>(null);
+  const [filterGroupId, setFilterGroupId] = useState<string>('__all__');
 
   const today = getTodayStr();
 
-  // 计算每个进程今日焦点时长
   const todayFocusMap = useMemo(() => {
     const map = new Map<string, number>();
     dailyRecords
@@ -34,12 +54,32 @@ export default function ProcessList() {
     return map;
   }, [dailyRecords, today]);
 
-  // 排序 & 筛选
+  const todayRunningMap = useMemo(() => {
+    const map = new Map<string, number>();
+    dailyRecords
+      .filter((r) => r.date === today)
+      .forEach((r) => {
+        map.set(r.processName, (map.get(r.processName) ?? 0) + r.runningSeconds);
+      });
+    return map;
+  }, [dailyRecords, today]);
+
+  const filterOptions: SelectOption<string>[] = useMemo(() => {
+    return [
+      { value: '__all__', label: '全部' },
+      ...groups.map((g) => ({
+        value: String(g.id),
+        label: `${g.icon} ${g.name}`,
+      })),
+    ];
+  }, [groups]);
+
   const sortedProcesses = useMemo(() => {
     let list = [...processes];
 
-    if (filterGroupId !== null) {
-      list = list.filter((p) => p.groupId === filterGroupId);
+    if (filterGroupId !== '__all__') {
+      const groupIdNum = Number(filterGroupId);
+      list = list.filter((p) => p.groupId === groupIdNum);
     }
 
     list.sort((a, b) => {
@@ -51,60 +91,49 @@ export default function ProcessList() {
         case 'name':
           return (a.displayName || a.processName).localeCompare(b.displayName || b.processName);
         case 'runningToday':
-          return b.runningSeconds - a.runningSeconds;
+          return (todayRunningMap.get(b.processName) ?? 0) - (todayRunningMap.get(a.processName) ?? 0);
         default:
           return 0;
       }
     });
 
     return list;
-  }, [processes, sortBy, filterGroupId, todayFocusMap]);
+  }, [processes, sortBy, filterGroupId, todayFocusMap, todayRunningMap]);
 
-  const maxTodaySeconds = useMemo(() => {
+  const maxMetricSeconds = useMemo(() => {
     let max = 0;
-    todayFocusMap.forEach((v) => { if (v > max) max = v; });
-    return max || 1;
-  }, [todayFocusMap]);
 
-  // 切换排序
-  const cycleSortBy = () => {
-    const keys: SortBy[] = ['focusToday', 'focusTotal', 'name'];
-    const idx = keys.indexOf(sortBy);
-    setSortBy(keys[(idx + 1) % keys.length]);
-  };
-
-  // 切换筛选
-  const cycleFilter = () => {
-    if (filterGroupId === null && groups.length > 0) {
-      setFilterGroupId(groups[0].id);
-    } else {
-      const idx = groups.findIndex((g) => g.id === filterGroupId);
-      if (idx < groups.length - 1) {
-        setFilterGroupId(groups[idx + 1].id);
-      } else {
-        setFilterGroupId(null);
+    sortedProcesses.forEach((process) => {
+      const seconds = getMetricSeconds(process, sortBy, todayFocusMap, todayRunningMap);
+      if (seconds > max) {
+        max = seconds;
       }
-    }
-  };
+    });
 
-  const filterLabel =
-    filterGroupId === null
-      ? '全部'
-      : groups.find((g) => g.id === filterGroupId)?.name ?? '全部';
+    return max || 1;
+  }, [sortedProcesses, sortBy, todayFocusMap, todayRunningMap]);
 
   return (
     <div>
       <div className="process-list-header">
         <h2 className="process-list-title">今日进程排行</h2>
         <div className="process-list-controls">
-          <button className="process-list-sort" onClick={cycleSortBy}>
-            <ArrowUpDown size={12} />
-            {sortLabels[sortBy]}
-          </button>
-          <button className="process-list-filter" onClick={cycleFilter}>
-            <Filter size={12} />
-            {filterLabel}
-          </button>
+          <Select<SortBy>
+            options={sortOptions}
+            value={sortBy}
+            onChange={setSortBy}
+            icon={<ArrowUpDown size={12} />}
+            variant="compact"
+            id="process-sort-select"
+          />
+          <Select<string>
+            options={filterOptions}
+            value={filterGroupId}
+            onChange={setFilterGroupId}
+            icon={<Filter size={12} />}
+            variant="compact"
+            id="process-filter-select"
+          />
         </div>
       </div>
 
@@ -114,7 +143,10 @@ export default function ProcessList() {
             key={proc.id}
             process={proc}
             todayFocusSeconds={todayFocusMap.get(proc.processName) ?? 0}
-            maxTodaySeconds={maxTodaySeconds}
+            todayRunningSeconds={todayRunningMap.get(proc.processName) ?? 0}
+            metricSeconds={getMetricSeconds(proc, sortBy, todayFocusMap, todayRunningMap)}
+            maxMetricSeconds={maxMetricSeconds}
+            sortBy={sortBy}
             animationDelay={i * 60}
           />
         ))}

@@ -3,37 +3,44 @@ import { useAppStore } from '../../stores/useAppStore';
 import { formatTimeFull } from '../../utils/time';
 import './style.css';
 
-export default function StatusBar() {
+interface StatusBarProps {
+  disableDragRegion?: boolean;
+}
+
+export default function StatusBar({ disableDragRegion = false }: StatusBarProps) {
   const { trackingStatus, toggleTracking, processes } = useAppStore();
   const { isRunning, currentFocus, sessionDuration } = trackingStatus;
 
   const focusProcess = processes.find((p) => p.processName === currentFocus);
   const focusDisplayName = focusProcess?.displayName || currentFocus;
 
+  // 当 disableDragRegion 为 true 时，不添加 data-tauri-drag-region
+  const dragProps = disableDragRegion ? {} : { 'data-tauri-drag-region': true };
+
   return (
-    <footer className="statusbar" data-tauri-drag-region>
-      <div className="statusbar-tracking" data-tauri-drag-region>
-        <div className={`statusbar-dot ${isRunning ? 'active' : ''}`} data-tauri-drag-region />
-        <span className="statusbar-label" data-tauri-drag-region>
+    <footer className="statusbar" {...dragProps}>
+      <div className="statusbar-tracking" {...dragProps}>
+        <div className={`statusbar-dot ${isRunning ? 'active' : ''}`} {...dragProps} />
+        <span className="statusbar-label" {...dragProps}>
           {isRunning ? 'Tracking' : 'Paused'}
         </span>
       </div>
 
-      <div className="statusbar-divider" data-tauri-drag-region />
+      <div className="statusbar-divider" {...dragProps} />
 
       {currentFocus && (
         <>
-          <div className="statusbar-focus" data-tauri-drag-region>
-            <span data-tauri-drag-region>Focus:</span>
-            <span className="statusbar-focus-name" data-tauri-drag-region>
+          <div className="statusbar-focus" {...dragProps}>
+            <span {...dragProps}>Focus:</span>
+            <span className="statusbar-focus-name" {...dragProps}>
               {focusDisplayName}
             </span>
           </div>
-          <div className="statusbar-divider" data-tauri-drag-region />
+          <div className="statusbar-divider" {...dragProps} />
         </>
       )}
 
-      <span className="statusbar-timer" data-tauri-drag-region>
+      <span className="statusbar-timer" {...dragProps}>
         {formatTimeFull(sessionDuration)}
       </span>
 
@@ -49,3 +56,4 @@ export default function StatusBar() {
     </footer>
   );
 }
+

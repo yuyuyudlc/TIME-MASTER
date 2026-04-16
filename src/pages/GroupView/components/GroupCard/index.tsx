@@ -1,18 +1,27 @@
 import { useState } from 'react';
 import { ChevronRight, Pencil, Trash2 } from 'lucide-react';
 import type { Group, ProcessRecord } from '../../../../types';
-import ProcessCard from '../../../../components/ProcessCard';
+import ProcessGroupItem from '../ProcessGroupItem';
 import TimeDisplay from '../../../../components/TimeDisplay';
 import './style.css';
 
 interface GroupCardProps {
   group: Group;
+  groups: Group[];
   processes: ProcessRecord[];
+  onMoveProcess: (processName: string, groupId: number | null) => Promise<void>;
   onEdit: (group: Group) => void;
   onDelete: (group: Group) => void;
 }
 
-export default function GroupCard({ group, processes, onEdit, onDelete }: GroupCardProps) {
+export default function GroupCard({
+  group,
+  groups,
+  processes,
+  onMoveProcess,
+  onEdit,
+  onDelete,
+}: GroupCardProps) {
   const [expanded, setExpanded] = useState(true);
 
   const totalSeconds = processes.reduce((sum, p) => sum + p.focusSeconds, 0);
@@ -39,7 +48,13 @@ export default function GroupCard({ group, processes, onEdit, onDelete }: GroupC
         <>
           <div className="group-card-body">
             {processes.map((proc, i) => (
-              <ProcessCard key={proc.id} process={proc} animationDelay={i * 50} />
+              <ProcessGroupItem
+                key={proc.id}
+                process={proc}
+                groups={groups}
+                onMove={onMoveProcess}
+                animationDelay={i * 50}
+              />
             ))}
           </div>
           <div className="group-card-actions">

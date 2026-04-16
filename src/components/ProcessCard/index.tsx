@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import type { ProcessRecord, DailyRecord } from '../../types';
+import type { ProcessRecord, SortBy } from '../../types';
 import { useAppStore } from '../../stores/useAppStore';
 import { getTodayStr } from '../../utils/time';
 import TimeDisplay from '../TimeDisplay';
@@ -9,18 +9,21 @@ import './style.css';
 
 interface ProcessCardProps {
   process: ProcessRecord;
-  /** 今日焦点秒数（外部传入避免重复计算） */
   todayFocusSeconds?: number;
-  /** 今日所有进程最大焦点秒数（用于进度条百分比） */
-  maxTodaySeconds?: number;
-  /** 动画延迟 (ms) */
+  todayRunningSeconds?: number;
+  metricSeconds?: number;
+  maxMetricSeconds?: number;
+  sortBy?: SortBy;
   animationDelay?: number;
 }
 
 export default function ProcessCard({
   process,
   todayFocusSeconds,
-  maxTodaySeconds = 1,
+  todayRunningSeconds,
+  metricSeconds,
+  maxMetricSeconds = 1,
+  sortBy = 'focusToday',
   animationDelay = 0,
 }: ProcessCardProps) {
   const navigate = useNavigate();
@@ -28,24 +31,21 @@ export default function ProcessCard({
   const dailyRecords = useAppStore((s) => s.dailyRecords);
 
   const group = groups.find((g) => g.id === process.groupId) ?? null;
-
-  // 获取今日焦点时长
   const today = getTodayStr();
-  const todayFocus =
+  const resolvedTodayFocusSeconds =
     todayFocusSeconds ??
     dailyRecords
       .filter((r) => r.processName === process.processName && r.date === today)
       .reduce((sum, r) => sum + r.focusSeconds, 0);
-
-  // 今日运行时长
-  const todayRunning = process.enableRunningMode
-    ? dailyRecords
-        .filter((r) => r.processName === process.processName && r.date === today)
-        .reduce((sum, r) => sum + r.runningSeconds, 0)
-    : 0;
-
-  const percent = maxTodaySeconds > 0 ? (todayFocus / maxTodaySeconds) * 100 : 0;
+  const resolvedTodayRunningSeconds =
+    todayRunningSeconds ??
+    dailyRecords
+      .filter((r) => r.processName === process.processName && r.date === today)
+      .reduce((sum, r) => sum + r.runningSeconds, 0);
+  const resolvedMetricSeconds = metricSeconds ?? resolvedTodayFocusSeconds;
+  const percent = maxMetricSeconds > 0 ? (resolvedMetricSeconds / maxMetricSeconds) * 100 : 0;
   const displayName = process.displayName || process.processName;
+  const runningHintSeconds = sortBy === 'runningToday' ? resolvedTodayRunningSeconds : process.runningSeconds;
 
   return (
     <div
@@ -65,21 +65,26 @@ export default function ProcessCard({
             color={group?.color || 'var(--accent-primary)'}
           />
         </div>
-        {process.enableRunningMode && todayRunning > 0 && (
+        {process.enableRunningMode && resolvedTodayRunningSeconds > 0 && (
           <div className="process-card-running">
             <span className="process-card-running-label">运行: </span>
-            <TimeDisplay seconds={todayRunning} />
+            <TimeDisplay seconds={resolvedTodayRunningSeconds} />
           </div>
         )}
       </div>
 
       <div className="process-card-time">
         <span className="process-card-focus-time">
-          <TimeDisplay seconds={todayFocus} />
+          <TimeDisplay seconds={resolvedMetricSeconds} />
         </span>
-        {process.enableRunningMode && process.runningSeconds > 0 && (
+        {process.enableRunningMode && runningHintSeconds > 0 && (
           <span className="process-card-running-time">
-            总运行 <TimeDisplay seconds={process.runningSeconds} format="short" />
+            总运行 <TimeDisplay seconds={runningHintSeconds} format="short" />
+          </span>
+        )}
+        {sortBy === 'focusTotal' && (
+          <span className="process-card-running-time">
+            今日 <TimeDisplay seconds={resolvedTodayFocusSeconds} format="short" />
           </span>
         )}
       </div>

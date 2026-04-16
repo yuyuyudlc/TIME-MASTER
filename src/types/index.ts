@@ -49,6 +49,9 @@ export interface Group {
 }
 
 /** 应用设置 */
+export type AppThemeMode = 'light' | 'dark' | 'system';
+
+/** 应用设置 */
 export interface AppSettings {
   /** 检测间隔 (ms) */
   tickIntervalMs: number;
@@ -58,6 +61,12 @@ export interface AppSettings {
   minimizeToTray: boolean;
   /** 启动时最小化 */
   startMinimized: boolean;
+  /** 主题模式 */
+  themeMode: AppThemeMode;
+  /** 默认窗口宽度 (px) */
+  defaultWindowWidth: number;
+  /** 默认窗口高度 (px) */
+  defaultWindowHeight: number;
 }
 
 /** 追踪引擎状态 */

@@ -22,7 +22,6 @@
   cursor: grabbing;
 }
 
-/* 瑕嗙洊鍘熺敓 statusbar锛屼娇鍏舵簿婊″鍣?*/
 .floating-widget .statusbar {
   position: static;
   width: 100%;
@@ -32,14 +31,13 @@
   padding: 0 var(--space-3);
 }
 
-/* 浣挎暣涓€忔槑瀹瑰櫒鍙婂唴閮ㄦ爮鍙互鍘熺敓鎷栧姩 */
 .floating-widget,
 .floating-widget-inner,
 .floating-widget .statusbar {
-  -webkit-app-region: drag;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
-/* 淇濊瘉鎸夐挳渚濈劧鍙互鐐瑰嚮锛堜笉鍙備笌鎷栧姩锛?*/
 .floating-widget .statusbar-btn {
   -webkit-app-region: no-drag;
 }

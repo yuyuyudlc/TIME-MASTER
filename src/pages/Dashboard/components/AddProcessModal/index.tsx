@@ -2,6 +2,8 @@ import { useState, useEffect, useMemo } from 'react';
 import { Search } from 'lucide-react';
 import Modal from '../../../../components/Modal';
 import ToggleSwitch from '../../../../components/ToggleSwitch';
+import Select from '../../../../components/Select';
+import type { SelectOption } from '../../../../components/Select';
 import { useAppStore } from '../../../../stores/useAppStore';
 import { getRunningProcesses } from '../../../../utils/api';
 import type { RunningProcess } from '../../../../types';
@@ -21,7 +23,7 @@ export default function AddProcessModal({ open, onClose }: AddProcessModalProps)
   const [search, setSearch] = useState('');
   const [selectedName, setSelectedName] = useState<string | null>(null);
   const [displayName, setDisplayName] = useState('');
-  const [groupId, setGroupId] = useState<number | null>(groups[0]?.id ?? null);
+  const [groupId, setGroupId] = useState<string>(String(groups[0]?.id ?? ''));
   const [enableRunning, setEnableRunning] = useState(false);
   const [loading, setLoading] = useState(false);
 
@@ -36,7 +38,7 @@ export default function AddProcessModal({ open, onClose }: AddProcessModalProps)
       // 仅在弹窗打开时重置表单
       setSelectedName(null);
       setDisplayName('');
-      setGroupId(useAppStore.getState().groups[0]?.id ?? null);
+      setGroupId(String(useAppStore.getState().groups[0]?.id ?? ''));
       setEnableRunning(false);
       setSearch('');
     }
@@ -60,13 +62,21 @@ export default function AddProcessModal({ open, onClose }: AddProcessModalProps)
     setDisplayName('');
   };
 
+  const groupOptions: SelectOption<string>[] = useMemo(() => [
+    { value: '', label: '未分组' },
+    ...groups.map((g) => ({
+      value: String(g.id),
+      label: `${g.icon} ${g.name}`,
+    })),
+  ], [groups]);
+
   const handleAdd = async () => {
     if (!selectedName) return;
 
     await addProcess(
       selectedName,
       displayName || null,
-      groupId,
+      groupId ? Number(groupId) : null,
       enableRunning
     );
 
@@ -143,18 +153,12 @@ export default function AddProcessModal({ open, onClose }: AddProcessModalProps)
           </div>
           <div className="add-process-config-row">
             <span className="add-process-config-label">所属分组</span>
-            <select
-              className="select"
-              value={groupId ?? ''}
-              onChange={(e) => setGroupId(e.target.value ? Number(e.target.value) : null)}
-            >
-              <option value="">未分组</option>
-              {groups.map((g) => (
-                <option key={g.id} value={g.id}>
-                  {g.icon} {g.name}
-                </option>
-              ))}
-            </select>
+            <Select<string>
+              options={groupOptions}
+              value={groupId}
+              onChange={setGroupId}
+              variant="default"
+            />
           </div>
           <div className="add-process-running-toggle">
             <ToggleSwitch checked={enableRunning} onChange={setEnableRunning} />

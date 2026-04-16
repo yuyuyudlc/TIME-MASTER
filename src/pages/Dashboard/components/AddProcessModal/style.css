@@ -129,7 +129,7 @@
 }
 
 .add-process-config-row .input,
-.add-process-config-row .select {
+.add-process-config-row .custom-select {
   flex: 1;
 }
 

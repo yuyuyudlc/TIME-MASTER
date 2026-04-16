@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Trash2 } from 'lucide-react';
 import { useAppStore } from '../../stores/useAppStore';
@@ -6,6 +6,8 @@ import { getTodayStr } from '../../utils/time';
 import TimeDisplay from '../../components/TimeDisplay';
 import GroupBadge from '../../components/GroupBadge';
 import ToggleSwitch from '../../components/ToggleSwitch';
+import Select from '../../components/Select';
+import type { SelectOption } from '../../components/Select';
 import DailyChart from './components/DailyChart';
 import './style.css';
 
@@ -18,7 +20,15 @@ export default function ProcessDetail() {
   const process = processes.find((p) => p.processName === decodedName);
 
   const [editDisplayName, setEditDisplayName] = useState(process?.displayName || '');
-  const [editGroupId, setEditGroupId] = useState<number | null>(process?.groupId ?? null);
+  const [editGroupId, setEditGroupId] = useState<string>(String(process?.groupId ?? ''));
+
+  const groupOptions: SelectOption<string>[] = useMemo(() => [
+    { value: '', label: '未分组' },
+    ...groups.map((g) => ({
+      value: String(g.id),
+      label: `${g.icon} ${g.name}`,
+    })),
+  ], [groups]);
 
   if (!process) {
     return (
@@ -53,11 +63,11 @@ export default function ProcessDetail() {
   };
 
   const handleSaveGroup = () => {
-    updateProcess(process.processName, { groupId: editGroupId });
+    updateProcess(process.processName, { groupId: editGroupId ? Number(editGroupId) : null });
   };
 
   const handleToggleRunning = (checked: boolean) => {
-    updateProcess(process.processName, { enableRunningMode: checked });
+    updateProcess(process.processName, { enableRunning: checked });
   };
 
   const handleDelete = () => {
@@ -136,16 +146,12 @@ export default function ProcessDetail() {
 
         <div className="process-detail-field">
           <span className="process-detail-field-label">所属分组</span>
-          <select
-            className="select"
-            value={editGroupId ?? ''}
-            onChange={(e) => setEditGroupId(e.target.value ? Number(e.target.value) : null)}
-          >
-            <option value="">未分组</option>
-            {groups.map((g) => (
-              <option key={g.id} value={g.id}>{g.icon} {g.name}</option>
-            ))}
-          </select>
+          <Select<string>
+            options={groupOptions}
+            value={editGroupId}
+            onChange={setEditGroupId}
+            variant="default"
+          />
           <button className="btn btn-secondary process-detail-field-save" onClick={handleSaveGroup}>
             保存
           </button>

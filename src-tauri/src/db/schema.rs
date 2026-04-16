@@ -67,7 +67,10 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
     ('tick_interval_ms', '1000'),
     ('auto_start', 'false'),
     ('minimize_to_tray', 'true'),
-    ('start_minimized', 'false');
+    ('start_minimized', 'false'),
+    ('theme_mode', 'system'),
+    ('default_window_width', '800'),
+    ('default_window_height', '600');
 
 -- ── 索引 ──────────────────────────────────────────────────────
 CREATE INDEX IF NOT EXISTS idx_daily_process_date

@@ -103,7 +103,7 @@
 }
 
 .process-detail-field .input,
-.process-detail-field .select {
+.process-detail-field .custom-select {
   flex: 1;
   max-width: 300px;
 }
