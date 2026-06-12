@@ -60,10 +60,7 @@ export default function ProcessCard({
         </div>
         <span className="process-card-process">{process.processName}</span>
         <div className="process-card-bar">
-          <ProgressBar
-            percent={percent}
-            color={group?.color || 'var(--accent-primary)'}
-          />
+          <ProgressBar percent={percent} />
         </div>
         {process.enableRunningMode && resolvedTodayRunningSeconds > 0 && (
           <div className="process-card-running">

@@ -1,7 +1,7 @@
 .sidebar {
   position: fixed;
   left: 0;
-  top: 0;
+  top: var(--window-chrome-height);
   bottom: var(--statusbar-height);
   width: var(--sidebar-width);
   background: var(--bg-secondary);
@@ -27,16 +27,13 @@
 }
 
 .sidebar-logo-icon {
-  min-width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: 38px;
+  height: 38px;
+  display: block;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  border-radius: var(--radius-md);
-  font-size: var(--font-size-lg);
-  color: #fff;
-  font-weight: var(--font-weight-bold);
+  filter: drop-shadow(0 0 10px var(--accent-primary-glow));
+  mask: url('/app-icon-mask.svg') center / contain no-repeat;
+  -webkit-mask: url('/app-icon-mask.svg') center / contain no-repeat;
 }
 
 
@@ -93,5 +90,3 @@
   align-items: center;
   justify-content: center;
 }
-
-

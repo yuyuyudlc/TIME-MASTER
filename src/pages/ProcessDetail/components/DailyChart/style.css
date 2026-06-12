@@ -43,7 +43,9 @@
 }
 
 .daily-chart-container {
-  background: var(--glass-bg);
+  background:
+    var(--glass-surface-gradient),
+    var(--glass-surface-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   padding: var(--space-5);

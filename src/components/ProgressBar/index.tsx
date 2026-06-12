@@ -9,9 +9,12 @@ interface ProgressBarProps {
 
 export default function ProgressBar({
   percent,
-  color = 'var(--accent-primary)',
+  color,
 }: ProgressBarProps) {
   const clampedPercent = Math.max(0, Math.min(100, percent));
+  const background = color
+    ? `linear-gradient(90deg, ${color}, ${color}cc)`
+    : 'linear-gradient(90deg, var(--progress-start), var(--progress-end))';
 
   return (
     <div className="progress-bar">
@@ -19,7 +22,7 @@ export default function ProgressBar({
         className="progress-bar-fill"
         style={{
           width: `${clampedPercent}%`,
-          background: `linear-gradient(90deg, ${color}, ${color}cc)`,
+          background,
         }}
       />
     </div>

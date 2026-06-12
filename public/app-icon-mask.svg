@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <g fill="none" stroke="#000" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="256" cy="256" r="186" stroke-width="34"/>
+    <circle cx="256" cy="256" r="148" stroke-width="18" opacity=".72"/>
+    <path d="M256 106a150 150 0 1 1-130 224" stroke-width="28"/>
+    <g stroke-width="13">
+      <line x1="256" y1="84" x2="256" y2="122"/>
+      <line x1="256" y1="390" x2="256" y2="428"/>
+      <line x1="84" y1="256" x2="122" y2="256"/>
+      <line x1="390" y1="256" x2="428" y2="256"/>
+      <line x1="256" y1="256" x2="256" y2="145"/>
+      <line x1="256" y1="256" x2="329" y2="302"/>
+    </g>
+    <g stroke-width="8" opacity=".7">
+      <line x1="170" y1="107" x2="188" y2="138"/>
+      <line x1="342" y1="107" x2="324" y2="138"/>
+      <line x1="107" y1="342" x2="138" y2="324"/>
+      <line x1="405" y1="342" x2="374" y2="324"/>
+    </g>
+  </g>
+  <path d="M164 174h184c18 0 32 14 32 32v4c0 18-14 32-32 32h-54v106c0 20-16 36-36 36h-4c-20 0-36-16-36-36V242h-54c-18 0-32-14-32-32v-4c0-18 14-32 32-32Z" fill="#000"/>
+  <circle cx="256" cy="256" r="23" fill="#000"/>
+  <circle cx="377" cy="144" r="22" fill="#000"/>
+</svg>

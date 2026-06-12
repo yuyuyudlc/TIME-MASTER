@@ -36,7 +36,7 @@
 }
 
 .group-form-color.selected {
-  border-color: #fff;
+  border-color: var(--bg-secondary);
   box-shadow: 0 0 0 2px var(--bg-primary), 0 0 0 4px currentColor;
 }
 

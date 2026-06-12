@@ -14,7 +14,7 @@ export default function Sidebar() {
   return (
     <aside className="sidebar">
       <div className="sidebar-logo" title="TIME MASTER">
-        <div className="sidebar-logo-icon">T</div>
+        <div className="sidebar-logo-icon" aria-hidden="true" />
       </div>
 
       <nav className="sidebar-nav">

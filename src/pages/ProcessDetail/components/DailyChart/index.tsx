@@ -12,6 +12,8 @@ import { useAppStore } from '../../../../stores/useAppStore';
 import { getRecentDays, formatDateShort, formatTime } from '../../../../utils/time';
 import './style.css';
 
+const chartVar = (name: string) => `var(${name})`;
+
 interface DailyChartProps {
   processName: string;
 }
@@ -63,32 +65,35 @@ export default function DailyChart({ processName }: DailyChartProps) {
             <CartesianGrid
               strokeDasharray="3 3"
               vertical={false}
-              stroke="rgba(255,255,255,0.04)"
+              stroke={chartVar('--chart-grid')}
             />
             <XAxis
               dataKey="date"
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#8b8b9e', fontSize: 10 }}
+              tick={{ fill: chartVar('--chart-tick'), fontSize: 10 }}
               interval={ranges[rangeIdx].days > 14 ? Math.floor(ranges[rangeIdx].days / 7) - 1 : 0}
             />
             <YAxis
               axisLine={false}
               tickLine={false}
-              tick={{ fill: '#5a5a6e', fontSize: 10 }}
+              tick={{ fill: chartVar('--chart-tick-muted'), fontSize: 10 }}
               tickFormatter={(v) => `${v}h`}
             />
             <Tooltip
-              cursor={{ fill: 'rgba(255,255,255,0.03)' }}
+              cursor={{ fill: chartVar('--bg-card-hover') }}
               contentStyle={{
-                background: '#1a1a26',
-                border: '1px solid rgba(255,255,255,0.1)',
+                background: chartVar('--chart-tooltip-bg'),
+                border: `1px solid ${chartVar('--chart-tooltip-border')}`,
                 borderRadius: '8px',
-                color: '#e8e8ed',
+                color: chartVar('--chart-tooltip-text'),
                 fontSize: '12px',
+                backdropFilter: 'blur(16px)',
               }}
-              formatter={(value: number, _name: string, props: { payload?: { totalSeconds?: number } }) => {
-                const secs = props.payload?.totalSeconds ?? value * 3600;
+              formatter={(value, _name, props) => {
+                const numericValue = typeof value === 'number' ? value : Number(value ?? 0);
+                const payload = props.payload as { totalSeconds?: number } | undefined;
+                const secs = payload?.totalSeconds ?? numericValue * 3600;
                 return [formatTime(Math.round(secs)), '焦点时长'];
               }}
             />
@@ -100,8 +105,8 @@ export default function DailyChart({ processName }: DailyChartProps) {
             />
             <defs>
               <linearGradient id="dailyGradient" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#7c3aed" />
-                <stop offset="100%" stopColor="#06b6d4" />
+                <stop offset="0%" stopColor={chartVar('--chart-start')} />
+                <stop offset="100%" stopColor={chartVar('--chart-end')} />
               </linearGradient>
             </defs>
           </BarChart>

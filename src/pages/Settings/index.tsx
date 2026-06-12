@@ -1,8 +1,16 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Download, Save, Upload } from 'lucide-react';
+import { Download, Image as ImageIcon, RotateCcw, Save, Sparkles, Upload } from 'lucide-react';
 import ToggleSwitch from '../../components/ToggleSwitch';
 import { useAppStore } from '../../stores/useAppStore';
 import type { AppSettings, AppThemeMode } from '../../types';
+import {
+  applyAnimeGlassTheme,
+  createThemeFromFile,
+  loadAnimeGlassTheme,
+  resetAnimeGlassTheme,
+  saveAnimeGlassTheme,
+  type AnimeGlassTheme
+} from '../../utils/animeTheme';
 import './style.css';
 
 const THEME_OPTIONS: Array<{ value: AppThemeMode; label: string }> = [
@@ -15,6 +23,7 @@ export default function Settings() {
   const settings = useAppStore(s => s.settings);
   const updateSettings = useAppStore(s => s.updateSettings);
   const [draft, setDraft] = useState<AppSettings | null>(null);
+  const [animeTheme, setAnimeTheme] = useState<AnimeGlassTheme>(() => loadAnimeGlassTheme());
   const [isSaving, setIsSaving] = useState(false);
 
   useEffect(() => {
@@ -22,6 +31,11 @@ export default function Settings() {
       setDraft(settings);
     }
   }, [settings]);
+
+  useEffect(() => {
+    applyAnimeGlassTheme(animeTheme);
+    saveAnimeGlassTheme(animeTheme);
+  }, [animeTheme]);
 
   const isDirty = useMemo(() => {
     if (!settings || !draft) {
@@ -61,6 +75,26 @@ export default function Settings() {
     setDraft(settings);
   };
 
+  const updateAnimeTheme = (updates: Partial<AnimeGlassTheme>) => {
+    setAnimeTheme(current => ({
+      ...current,
+      ...updates
+    }));
+  };
+
+  const handleAnimeImageChange = async (file: File | null) => {
+    if (!file) {
+      return;
+    }
+
+    const nextTheme = await createThemeFromFile(file, animeTheme);
+    setAnimeTheme(nextTheme);
+  };
+
+  const handleAnimeReset = () => {
+    setAnimeTheme(resetAnimeGlassTheme());
+  };
+
   return (
     <div className="settings-page">
       <div className="settings-header">
@@ -92,6 +126,125 @@ export default function Settings() {
           当前有未保存修改
         </div>
       )}
+
+      <div className="settings-section anime-theme-section">
+        <div className="settings-section-heading">
+          <div>
+            <h2 className="settings-section-title">Anime Glass</h2>
+            <p className="settings-section-subtitle">Image-driven glass theme with automatic palette extraction.</p>
+          </div>
+          <ToggleSwitch
+            checked={animeTheme.enabled}
+            onChange={checked => updateAnimeTheme({ enabled: checked })}
+          />
+        </div>
+
+        <div className="anime-theme-panel">
+          <div
+            className="anime-theme-preview"
+            style={{ backgroundImage: `url("${animeTheme.image}")` }}
+          >
+            <div className="anime-theme-preview-card">
+              <Sparkles size={16} />
+              <div>
+                <strong>TIME MASTER</strong>
+                <span>Anime Glass Preview</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="anime-theme-controls">
+            <label className="anime-upload-btn">
+              <ImageIcon size={15} />
+              <span>Upload anime image</span>
+              <input
+                type="file"
+                accept="image/*"
+                onChange={event => handleAnimeImageChange(event.target.files?.[0] ?? null)}
+              />
+            </label>
+
+            <div className="anime-palette">
+              {Object.entries(animeTheme.palette).map(([name, color]) => (
+                <span
+                  key={name}
+                  className="anime-swatch"
+                  style={{ backgroundColor: color }}
+                  title={`${name}: ${color}`}
+                />
+              ))}
+            </div>
+
+            <div className="anime-slider-grid">
+              <label>
+                <span>Blur</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={32}
+                  value={animeTheme.blur}
+                  onChange={event => updateAnimeTheme({ blur: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>Dim</span>
+                <input
+                  type="range"
+                  min={20}
+                  max={82}
+                  value={animeTheme.dim}
+                  onChange={event => updateAnimeTheme({ dim: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>Saturation</span>
+                <input
+                  type="range"
+                  min={70}
+                  max={170}
+                  value={animeTheme.saturation}
+                  onChange={event => updateAnimeTheme({ saturation: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>Glass</span>
+                <input
+                  type="range"
+                  min={8}
+                  max={32}
+                  value={animeTheme.glassOpacity}
+                  onChange={event => updateAnimeTheme({ glassOpacity: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>Glow</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={72}
+                  value={animeTheme.glow}
+                  onChange={event => updateAnimeTheme({ glow: Number(event.target.value) })}
+                />
+              </label>
+              <label>
+                <span>Radius</span>
+                <input
+                  type="range"
+                  min={8}
+                  max={24}
+                  value={animeTheme.radius}
+                  onChange={event => updateAnimeTheme({ radius: Number(event.target.value) })}
+                />
+              </label>
+            </div>
+
+            <button className="btn btn-secondary anime-reset-btn" onClick={handleAnimeReset}>
+              <RotateCcw size={14} />
+              Reset Anime Glass
+            </button>
+          </div>
+        </div>
+      </div>
 
       <div className="settings-section">
         <h2 className="settings-section-title">追踪设置</h2>

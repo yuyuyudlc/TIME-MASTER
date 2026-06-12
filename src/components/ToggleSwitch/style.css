@@ -3,16 +3,18 @@
   width: 40px;
   height: 22px;
   border-radius: var(--radius-full);
-  background: var(--bg-input);
+  background: var(--control-track-bg);
   border: 1px solid var(--glass-border);
   cursor: pointer;
   transition: all var(--transition-base);
   flex-shrink: 0;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 }
 
 .toggle-switch.active {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--control-active-bg);
+  border-color: var(--control-active-border);
+  box-shadow: var(--shadow-glow-primary), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .toggle-switch-knob {
@@ -22,11 +24,13 @@
   width: 16px;
   height: 16px;
   border-radius: var(--radius-full);
-  background: var(--text-primary);
+  background: var(--control-knob-bg);
+  border: 1px solid var(--control-knob-border);
   transition: transform var(--transition-base);
   box-shadow: var(--shadow-xs);
 }
 
 .toggle-switch.active .toggle-switch-knob {
   transform: translateX(18px);
+  background: var(--control-knob-active-bg);
 }

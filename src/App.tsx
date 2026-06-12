@@ -8,6 +8,7 @@ import Settings from './pages/Settings';
 import FloatingWidget from './pages/FloatingWidget';
 import { useAppStore } from './stores/useAppStore';
 import { applyTheme } from './utils/theme';
+import { applyAnimeGlassTheme, loadAnimeGlassTheme } from './utils/animeTheme';
 import './styles/globals.css';
 
 export default function App() {
@@ -19,6 +20,10 @@ export default function App() {
       fetchSettings();
     }
   }, [fetchSettings, settings]);
+
+  useEffect(() => {
+    applyAnimeGlassTheme(loadAnimeGlassTheme());
+  }, []);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');

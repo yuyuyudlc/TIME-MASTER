@@ -112,6 +112,7 @@
   /* ── Layout ──────────────────────────────────────────────────── */
   --sidebar-width: 72px;
   --sidebar-expanded: 220px;
+  --window-chrome-height: 32px;
   --statusbar-height: 44px;
   --header-height: 60px;
   --content-max-width: 1200px;
@@ -341,7 +342,7 @@ ul, ol {
 
 .btn-primary {
   background: var(--accent-primary);
-  color: #fff;
+  color: var(--text-inverse);
   border-color: var(--accent-primary);
 }
 .btn-primary:hover {
@@ -422,4 +423,257 @@ ul, ol {
   background-color: var(--bg-input-focus);
   border-color: var(--accent-primary);
   box-shadow: 0 0 0 3px var(--accent-primary-light);
+}
+
+/* Anime Glass visual theme */
+:root {
+  --anime-bg-image: url('/themes/anime-glass-default.png');
+  --anime-bg-blur: 18px;
+  --anime-bg-dim: 0.58;
+  --anime-bg-saturation: 126%;
+  --anime-glass-opacity: 0.16;
+  --anime-glow-opacity: 0.42;
+  --glass-surface-bg: var(--bg-card);
+  --glass-surface-bg-hover: var(--bg-card-hover);
+  --glass-surface-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-tick: var(--text-secondary);
+  --chart-tick-muted: var(--text-muted);
+  --chart-tooltip-bg: var(--bg-secondary);
+  --chart-tooltip-border: var(--glass-border);
+  --chart-tooltip-text: var(--text-primary);
+  --chart-start: var(--accent-primary);
+  --chart-end: var(--accent-secondary);
+  --progress-track: var(--bg-input);
+  --progress-start: var(--accent-primary);
+  --progress-end: var(--accent-secondary);
+  --range-track: var(--progress-track);
+  --range-thumb: var(--accent-primary);
+  --range-thumb-ring: var(--accent-primary-light);
+  --control-track-bg: var(--bg-input);
+  --control-active-bg: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  --control-active-border: var(--accent-primary);
+  --control-knob-bg: var(--text-secondary);
+  --control-knob-active-bg: var(--text-inverse);
+  --control-knob-border: var(--glass-border-strong);
+  --anime-overlay:
+    linear-gradient(90deg, rgba(4, 5, 12, 0.82), rgba(4, 5, 12, var(--anime-bg-dim)) 42%, rgba(4, 5, 12, 0.76)),
+    radial-gradient(circle at 72% 12%, rgba(255, 255, 255, 0.16), transparent 18%),
+    radial-gradient(circle at 24% 84%, var(--accent-primary-light), transparent 30%);
+}
+
+html[data-visual-theme='anime-glass'] {
+  color-scheme: dark;
+}
+
+html[data-visual-theme='anime-glass'] body {
+  background:
+    radial-gradient(circle at 18% 14%, var(--accent-primary-light), transparent 28%),
+    radial-gradient(circle at 82% 20%, var(--accent-secondary-light), transparent 30%),
+    #05050c;
+}
+
+html[data-visual-theme='anime-glass'] body::before,
+html[data-visual-theme='anime-glass'] body::after {
+  content: '';
+  position: fixed;
+  pointer-events: none;
+}
+
+html[data-visual-theme='anime-glass'] body::before {
+  inset: calc(var(--anime-bg-blur) * -2);
+  z-index: 0;
+  background: transparent;
+}
+
+html[data-visual-theme='anime-glass'] body::after {
+  inset: 0;
+  z-index: 0;
+  background: var(--anime-overlay);
+}
+
+html[data-visual-theme='anime-glass'] #root {
+  position: relative;
+  z-index: 1;
+}
+
+#anime-glass-background {
+  position: fixed;
+  inset: calc(var(--anime-bg-blur) * -2);
+  z-index: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  filter: blur(var(--anime-bg-blur)) saturate(var(--anime-bg-saturation));
+  transform: scale(1.04);
+}
+
+:root[data-visual-theme='anime-glass'] {
+  --bg-primary: transparent;
+  --bg-secondary: rgba(8, 10, 22, calc(var(--anime-glass-opacity) + 0.16));
+  --bg-tertiary: rgba(255, 255, 255, 0.08);
+  --bg-card: rgba(255, 255, 255, var(--anime-glass-opacity));
+  --bg-card-hover: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.08));
+  --bg-card-active: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.12));
+  --bg-input: rgba(5, 7, 16, 0.34);
+  --bg-input-focus: rgba(5, 7, 16, 0.48);
+  --bg-overlay: rgba(0, 0, 0, 0.58);
+  --text-primary: #f8fbff;
+  --text-secondary: rgba(235, 242, 255, 0.78);
+  --text-muted: rgba(215, 224, 246, 0.58);
+  --text-disabled: rgba(215, 224, 246, 0.34);
+  --glass-bg: rgba(255, 255, 255, var(--anime-glass-opacity));
+  --glass-bg-strong: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.08));
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-border-strong: rgba(255, 255, 255, 0.28);
+  --glass-blur: 18px;
+  --glass-blur-strong: 28px;
+  --shadow-sm: 0 14px 36px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.34);
+  --shadow-lg: 0 28px 72px rgba(0, 0, 0, 0.42);
+  --shadow-xl: 0 36px 92px rgba(0, 0, 0, 0.5);
+  --shadow-glow-primary: 0 0 24px var(--accent-primary-glow);
+  --glass-surface-bg: rgba(14, 16, 30, calc(var(--anime-glass-opacity) + 0.2));
+  --glass-surface-bg-hover: rgba(18, 20, 34, calc(var(--anime-glass-opacity) + 0.26));
+  --glass-surface-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035));
+  --chart-grid: rgba(255, 255, 255, 0.1);
+  --chart-tick: rgba(235, 242, 255, 0.76);
+  --chart-tick-muted: rgba(215, 224, 246, 0.58);
+  --chart-tooltip-bg: rgba(8, 10, 22, 0.86);
+  --chart-tooltip-border: rgba(255, 255, 255, 0.18);
+  --chart-tooltip-text: #f8fbff;
+  --chart-start: var(--accent-primary);
+  --chart-end: var(--accent-secondary);
+  --progress-track: rgba(5, 7, 16, 0.36);
+  --progress-start: var(--accent-primary);
+  --progress-end: var(--accent-secondary);
+  --range-track: rgba(5, 7, 16, 0.32);
+  --range-thumb: var(--accent-primary);
+  --range-thumb-ring: var(--accent-primary-light);
+  --control-track-bg: rgba(5, 7, 16, 0.34);
+  --control-active-bg: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  --control-active-border: var(--glass-border-strong);
+  --control-knob-bg: rgba(235, 242, 255, 0.82);
+  --control-knob-active-bg: #ffffff;
+  --control-knob-border: rgba(255, 255, 255, 0.5);
+  --anime-overlay:
+    linear-gradient(90deg, rgba(4, 5, 12, 0.82), rgba(4, 5, 12, var(--anime-bg-dim)) 42%, rgba(4, 5, 12, 0.76)),
+    radial-gradient(circle at 72% 12%, rgba(255, 255, 255, 0.16), transparent 18%),
+    radial-gradient(circle at 24% 84%, var(--accent-primary-light), transparent 30%);
+}
+
+:root[data-visual-theme='anime-glass'][data-theme='light'] {
+  --bg-secondary: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.44));
+  --bg-tertiary: rgba(255, 255, 255, 0.38);
+  --bg-card: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.34));
+  --bg-card-hover: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.44));
+  --bg-card-active: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.5));
+  --bg-input: rgba(255, 255, 255, 0.24);
+  --bg-input-focus: rgba(255, 255, 255, 0.44);
+  --text-primary: #182033;
+  --text-secondary: rgba(32, 41, 62, 0.74);
+  --text-muted: rgba(50, 60, 84, 0.56);
+  --text-disabled: rgba(50, 60, 84, 0.34);
+  --glass-bg: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.34));
+  --glass-bg-strong: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.46));
+  --glass-border: rgba(255, 255, 255, 0.38);
+  --glass-border-strong: rgba(255, 255, 255, 0.58);
+  --shadow-sm: 0 14px 36px rgba(42, 31, 58, 0.12);
+  --shadow-md: 0 20px 48px rgba(42, 31, 58, 0.16);
+  --shadow-lg: 0 28px 72px rgba(42, 31, 58, 0.2);
+  --shadow-xl: 0 36px 92px rgba(42, 31, 58, 0.22);
+  --glass-surface-bg: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.36));
+  --glass-surface-bg-hover: rgba(255, 255, 255, calc(var(--anime-glass-opacity) + 0.46));
+  --glass-surface-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.22));
+  --chart-grid: rgba(50, 60, 84, 0.12);
+  --chart-tick: rgba(32, 41, 62, 0.68);
+  --chart-tick-muted: rgba(50, 60, 84, 0.48);
+  --chart-tooltip-bg: rgba(255, 255, 255, 0.88);
+  --chart-tooltip-border: rgba(255, 255, 255, 0.62);
+  --chart-tooltip-text: #182033;
+  --progress-track: rgba(30, 38, 58, 0.18);
+  --range-track: rgba(30, 38, 58, 0.18);
+  --range-thumb: var(--accent-primary);
+  --range-thumb-ring: var(--accent-primary-light);
+  --control-track-bg: rgba(30, 38, 58, 0.16);
+  --control-active-bg: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  --control-active-border: rgba(255, 255, 255, 0.58);
+  --control-knob-bg: rgba(255, 255, 255, 0.86);
+  --control-knob-active-bg: #ffffff;
+  --control-knob-border: rgba(255, 255, 255, 0.72);
+  --anime-overlay:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, calc(var(--anime-bg-dim) * 0.46)) 45%, rgba(255, 255, 255, 0.32)),
+    radial-gradient(circle at 72% 12%, rgba(255, 255, 255, 0.36), transparent 18%),
+    radial-gradient(circle at 24% 84%, var(--accent-primary-light), transparent 30%);
+}
+
+html[data-visual-theme='anime-glass'] .layout-main {
+  background: transparent;
+}
+
+html[data-visual-theme='anime-glass'] .sidebar,
+html[data-visual-theme='anime-glass'] .statusbar,
+html[data-visual-theme='anime-glass'] .modal-content,
+html[data-visual-theme='anime-glass'] .settings-theme-segment,
+html[data-visual-theme='anime-glass'] .custom-select-menu {
+  background: var(--bg-secondary);
+  border-color: var(--glass-border);
+  backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
+  -webkit-backdrop-filter: blur(var(--glass-blur-strong)) saturate(150%);
+}
+
+html[data-visual-theme='anime-glass'] .process-card,
+html[data-visual-theme='anime-glass'] .stat-card,
+html[data-visual-theme='anime-glass'] .group-card,
+html[data-visual-theme='anime-glass'] .process-detail-stat,
+html[data-visual-theme='anime-glass'] .process-detail-running-summary,
+html[data-visual-theme='anime-glass'] .settings-section,
+html[data-visual-theme='anime-glass'] .empty-state {
+  background:
+    var(--glass-surface-gradient),
+    var(--glass-surface-bg);
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+}
+
+html[data-visual-theme='anime-glass'] .weekly-chart-container,
+html[data-visual-theme='anime-glass'] .daily-chart-container {
+  border-color: var(--glass-border);
+  box-shadow: var(--shadow-sm), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(145%);
+}
+
+html[data-visual-theme='anime-glass'] .settings-section {
+  padding: var(--space-5);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+}
+
+html[data-visual-theme='anime-glass'] .sidebar-logo-icon,
+html[data-visual-theme='anime-glass'] .btn-primary,
+html[data-visual-theme='anime-glass'] .dashboard-add-btn,
+html[data-visual-theme='anime-glass'] .settings-theme-option.active {
+  background:
+    linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 calc(36px * var(--anime-glow-opacity)) var(--accent-primary-glow);
+}
+
+html[data-visual-theme='anime-glass'] .sidebar-nav-item.active {
+  background: var(--accent-primary-light);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+}
+
+html[data-visual-theme='anime-glass'] .input,
+html[data-visual-theme='anime-glass'] .select,
+html[data-visual-theme='anime-glass'] .custom-select-trigger {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+html[data-visual-theme='anime-glass'] .recharts-wrapper text {
+  fill: var(--text-secondary);
 }

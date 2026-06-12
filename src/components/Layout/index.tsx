@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from '../Sidebar';
 import StatusBar from '../StatusBar';
+import WindowChrome from '../WindowChrome';
 import { useAppStore } from '../../stores/useAppStore';
 import './style.css';
 
@@ -30,6 +31,7 @@ export default function Layout() {
 
   return (
     <div className="layout">
+      <WindowChrome />
       <Sidebar />
       <main className="layout-main">
         <Outlet />

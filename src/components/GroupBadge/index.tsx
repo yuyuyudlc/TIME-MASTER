@@ -1,4 +1,5 @@
 import type { Group } from '../../types';
+import type { CSSProperties } from 'react';
 import './style.css';
 
 interface GroupBadgeProps {
@@ -8,13 +9,7 @@ interface GroupBadgeProps {
 export default function GroupBadge({ group }: GroupBadgeProps) {
   if (!group) {
     return (
-      <span
-        className="group-badge"
-        style={{
-          background: 'rgba(255,255,255,0.05)',
-          color: 'var(--text-muted)',
-        }}
-      >
+      <span className="group-badge group-badge-empty">
         未分组
       </span>
     );
@@ -24,10 +19,11 @@ export default function GroupBadge({ group }: GroupBadgeProps) {
     <span
       className="group-badge"
       style={{
-        background: `${group.color}18`,
+        '--group-color': group.color,
+        background: `color-mix(in srgb, ${group.color} 14%, transparent)`,
         color: group.color,
-        borderColor: `${group.color}30`,
-      }}
+        borderColor: `color-mix(in srgb, ${group.color} 28%, transparent)`,
+      } as CSSProperties}
     >
       <span className="group-badge-icon">{group.icon}</span>
       {group.name}

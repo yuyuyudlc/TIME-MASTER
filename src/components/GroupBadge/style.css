@@ -15,3 +15,18 @@
 .group-badge-icon {
   font-size: 0.65rem;
 }
+
+.group-badge-empty {
+  background: var(--bg-card);
+  color: var(--text-muted);
+  border-color: var(--glass-border);
+}
+
+html[data-visual-theme='anime-glass'] .group-badge {
+  background: color-mix(in srgb, var(--group-color, var(--accent-primary)) 12%, var(--glass-surface-bg));
+  border-color: color-mix(in srgb, var(--group-color, var(--accent-primary)) 28%, var(--glass-border));
+}
+
+html[data-visual-theme='anime-glass'] .group-badge-empty {
+  background: var(--bg-card);
+}
